@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       folder:
-        description: Folder of sheets to export, for example docker (default: every sheet)
+        description: "Folder of sheets to export, for example docker. Default is every sheet."
         required: false
         default: "."
 
