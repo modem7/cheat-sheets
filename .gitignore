@@ -11,3 +11,6 @@ Thumbs.db
 /site/.hugo_build.lock
 /site/node_modules/
 __pycache__/
+
+# desloppify
+.desloppify/
