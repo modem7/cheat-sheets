@@ -8,12 +8,12 @@ A personal homelab and DevOps knowledge base: Markdown cheat sheets with quick-s
 - One folder per theme (`linux/`, `docker/`, `kubernetes/`, `networking/`, `tools/`, `apps/`, and others; new themed folders such as `security/` or `backup/` appear over time). One sheet per file.
 - `README.md`: intro and the generated sheet index, grouped by folder.
 - `docs/CONTRIBUTING.md` and `docs/_template.md`: house style and a starting template. Folder choice guide is in CONTRIBUTING.
-- `scripts/check-links.py`: link, anchor and file checker.
+- Link, anchor, wikilink and empty-file checks come from the `ghcr.io/modem7/tooling-docs-lint` image (`.github/workflows/lint.yml`); see the commands under Checks in `docs/CONTRIBUTING.md`.
 - `scripts/gen-index.py`: generates the `README.md` index (`--check` in CI).
 - `.github/PULL_REQUEST_TEMPLATE.md` and `.github/PULL_REQUEST_TEMPLATE/`: default PR template plus `new-sheet.md` and `update-sheet.md` (select with `?template=`). Fill in the matching one in PR descriptions.
 - `.github/ISSUE_TEMPLATE/`: issue forms (`request-sheet.yml`, `report-error.yml`) and `config.yml` (blank issues disabled). Keep the folder dropdown in `request-sheet.yml` in step with the folders listed in CONTRIBUTING.
 - `.github/workflows/external-links.yml` and `.lychee.toml`: weekly external link check (lychee), opens one "Broken external links" issue. Not run on PRs.
-- `scripts/check-ips.py` and `.ip-allowlist`: flags real-looking public IPv4 addresses. `.github/workflows/secret-scan.yml` runs it plus gitleaks in CI.
+- `.ip-allowlist`: allowlist for the docs-lint IP check, which flags real-looking public IPv4 addresses. `.github/workflows/secret-scan.yml` runs it plus gitleaks in CI.
 - `scripts/check-freshness.py`, `.freshness-ignore-revs` and `.github/workflows/freshness.yml`: monthly report of sheets untouched for over 12 months (one "Stale sheets to re-verify" issue). List mechanical bulk-edit commits in `.freshness-ignore-revs`. The same script also supplies the dates shown on the website.
 - `site/` and `.github/workflows/pages.yml`: the Hugo site (see `site/SITE.md`). `site/scripts/prepare-content.py` imports `scripts/check-freshness.py` (`last_touched`, `load_ignored`, `is_stale`) for each sheet's "Updated" date and stale chip, so keep those names and signatures stable.
 - `.markdownlint-cli2.yaml`, `.github/workflows/lint.yml`: CI checks.
@@ -36,10 +36,10 @@ A personal homelab and DevOps knowledge base: Markdown cheat sheets with quick-s
 5. When you add a sheet, regenerate the `README.md` index (`python3 scripts/gen-index.py`), and update any site or content list the repository keeps, in the same PR. (`[params.sectionDescriptions]` and `[params.sectionGlyphs]` in `site/hugo.toml` are optional per-folder extras for the home page.)
 6. Edit only what the task requires. Do not reformat unrelated sheets.
 7. Run all three checks before opening a PR and fix what they report in the content, not by loosening the config:
-   - `python3 scripts/check-links.py`
+   - the docs-lint links check (command in `docs/CONTRIBUTING.md`)
    - `python3 scripts/gen-index.py --check`
    - `npx markdownlint-cli2 "**/*.md"`
-   - `python3 scripts/check-ips.py`
+   - the docs-lint IP check (command in `docs/CONTRIBUTING.md`)
 8. Work on a branch and open a pull request. Never push to `master`. Do not change repository settings or branch protection.
 9. Do not edit `renovate.json` or the shared preset it extends.
 10. Keep temporary files outside the repository.

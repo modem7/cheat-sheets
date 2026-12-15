@@ -75,7 +75,7 @@ Sheets link to each other with ordinary relative Markdown links, e.g. `[Sed](sed
 `[Docker](../docker/docker.md#build-images)`. `layouts/_default/_markup/render-link.html` resolves them
 to the published page URL (correct for the Pages sub-path), keeps `#anchors`, and serves non-Markdown
 files such as PDFs from their repo path. A link to a missing sheet renders as dotted red text with a
-warning mark and prints `WARN broken link "x" in <file>` in the Hugo build log. `scripts/check-links.py`
+warning mark and prints `WARN broken link "x" in <file>` in the Hugo build log. The docs-lint links check
 checks the same links in CI.
 
 GitHub-style callouts (`> [!NOTE]`, `> [!attention]`, `> [!INFO] Custom title`) are rendered as coloured
