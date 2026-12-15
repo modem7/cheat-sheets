@@ -1,0 +1,57 @@
+name: PDFs
+
+# Manual export of sheets to PDF with ghcr.io/modem7/tooling-md2pdf (md2pdf).
+# Nothing is committed: the PDFs are a short-lived artifact on the run.
+# Run it on one folder (for example "docker") or leave the default for all sheets.
+
+on:
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: Folder of sheets to export, for example docker (default: every sheet)
+        required: false
+        default: "."
+
+permissions:
+  contents: read
+
+env:
+  TOOLING_IMAGE: ghcr.io/modem7/tooling-md2pdf:0.1.1
+
+jobs:
+  pdfs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Render Markdown to PDF
+        env:
+          FOLDER: ${{ inputs.folder }}
+        run: |
+          set -euo pipefail
+          if ! [[ "$FOLDER" =~ ^[A-Za-z0-9._/-]+$ ]] || [[ "$FOLDER" == *..* ]] || [ ! -d "$FOLDER" ]; then
+            echo "folder must be an existing path inside the repository" >&2
+            exit 1
+          fi
+          mkdir -p out
+          # One run per folder: md2pdf converts the .md files directly inside it.
+          find "$FOLDER" -name '*.md' \
+            -not -path './.git/*' -not -path '*/.github/*' -not -path '*/site/*' \
+            -not -path '*/node_modules/*' -printf '%h\n' | sort -u |
+          while read -r dir; do
+            dir="${dir#./}"
+            dest="out/${dir:-.}"
+            docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/work" \
+              "$TOOLING_IMAGE" --page-numbers "${dir:-.}" -o "$dest"
+          done
+
+      - name: Upload PDFs
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: cheat-sheets-pdfs
+          path: out/
+          retention-days: 14
+          if-no-files-found: error
