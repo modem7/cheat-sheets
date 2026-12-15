@@ -1,6 +1,6 @@
 name: PDFs
 
-# Manual export of sheets to PDF with ghcr.io/modem7/tooling (md2pdf).
+# Manual export of sheets to PDF with ghcr.io/modem7/tooling-md2pdf (md2pdf).
 # Nothing is committed: the PDFs are a short-lived artifact on the run.
 # Run it on one folder (for example "docker") or leave the default for all sheets.
 
@@ -16,7 +16,7 @@ permissions:
   contents: read
 
 env:
-  TOOLING_IMAGE: ghcr.io/modem7/tooling:0.1.1
+  TOOLING_IMAGE: ghcr.io/modem7/tooling-md2pdf:0.1.1
 
 jobs:
   pdfs:

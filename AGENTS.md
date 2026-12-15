@@ -17,7 +17,7 @@ A personal homelab and DevOps knowledge base: Markdown cheat sheets with quick-s
 - `scripts/check-freshness.py`, `.freshness-ignore-revs` and `.github/workflows/freshness.yml`: monthly report of sheets untouched for over 12 months (one "Stale sheets to re-verify" issue). List mechanical bulk-edit commits in `.freshness-ignore-revs`. The same script also supplies the dates shown on the website.
 - `site/` and `.github/workflows/pages.yml`: the Hugo site (see `site/SITE.md`). `site/scripts/prepare-content.py` imports `scripts/check-freshness.py` (`last_touched`, `load_ignored`, `is_stale`) for each sheet's "Updated" date and stale chip, so keep those names and signatures stable.
 - `.markdownlint-cli2.yaml`, `.github/workflows/lint.yml`: CI checks.
-- `.github/workflows/pdfs.yml`: manual (`workflow_dispatch`) PDF export of a folder or every sheet with `ghcr.io/modem7/tooling` (md2pdf). Uploads an artifact, commits nothing. The image tag is pinned in the file's `TOOLING_IMAGE`; bump it by hand.
+- `.github/workflows/pdfs.yml`: manual (`workflow_dispatch`) PDF export of a folder or every sheet with `ghcr.io/modem7/tooling-md2pdf` (md2pdf). Uploads an artifact, commits nothing. The image tag is pinned in the file's `TOOLING_IMAGE`; bump it by hand.
 
 ## House Style
 - First line `# Title`, then a one or two sentence intro, then optional `Documentation:` and `Project:` link lines.
