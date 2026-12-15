@@ -1,6 +1,6 @@
 # lychee configuration for the weekly external link check
 # (.github/workflows/external-links.yml).
-# Relative links and anchors are covered by scripts/check-links.py in CI.
+# Relative links and anchors are covered by the docs-lint links check in CI.
 # Run locally: lychee --config .lychee.toml "**/*.md"
 
 # Only check web links.

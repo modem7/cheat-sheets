@@ -1,4 +1,4 @@
-# Allowlist for scripts/check-ips.py.
+# Allowlist for the docs-lint IP check.
 # One entry per line: IP, CIDR, or `IP-or-CIDR path-glob`.
 # Explain each entry. Prefer a path glob over a bare IP.
 

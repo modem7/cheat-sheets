@@ -28,6 +28,6 @@
 
 ## Checks
 - [ ] `python3 scripts/gen-index.py` run, and the updated `README.md` index is included
-- [ ] `python3 scripts/check-links.py` passes
+- [ ] the docs-lint links check passes (see `docs/CONTRIBUTING.md`)
 - [ ] `python3 scripts/gen-index.py --check` passes
 - [ ] `npx markdownlint-cli2 "**/*.md"` passes

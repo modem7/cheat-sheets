@@ -10,7 +10,7 @@
 - [ ] Repo, CI or tooling change
 
 ## Checklist
-- [ ] `python3 scripts/check-links.py` passes
+- [ ] the docs-lint links check passes (see `docs/CONTRIBUTING.md`)
 - [ ] `python3 scripts/gen-index.py --check` passes (regenerate with `python3 scripts/gen-index.py` if a sheet was added, renamed or retitled)
 - [ ] `npx markdownlint-cli2 "**/*.md"` passes
 - [ ] No secrets, real IP addresses or personal domains

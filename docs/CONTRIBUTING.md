@@ -63,8 +63,8 @@ Add a new top-level folder only when you have several sheets for a theme that no
 CI runs these checks on every pull request and on pushes to `master` (`.github/workflows/lint.yml`). Run them locally first.
 
 ```bash
-# Relative links and anchors, leftover wikilinks and empty files (Python 3, no dependencies)
-python3 scripts/check-links.py
+# Relative links and anchors, leftover wikilinks and empty files (needs Docker)
+docker run --rm -v "$PWD:/work:ro" ghcr.io/modem7/tooling-docs-lint:0.1.1 --check links,empty,wikilinks
 
 # README index is up to date (use without --check to regenerate it)
 python3 scripts/gen-index.py --check
@@ -72,8 +72,8 @@ python3 scripts/gen-index.py --check
 # Markdown style (needs Node.js)
 npx markdownlint-cli2 "**/*.md"
 
-# No real-looking public IPv4 addresses (Python 3, no dependencies)
-python3 scripts/check-ips.py
+# No real-looking public IPv4 addresses (needs Docker)
+docker run --rm -v "$PWD:/work:ro" ghcr.io/modem7/tooling-docs-lint:0.1.1 --check ips --ip-all-files --exclude 'site/static/*'
 ```
 
 A separate workflow (`.github/workflows/secret-scan.yml`) also runs gitleaks over the full history and the IP check. The IP check allows the documentation ranges, loopback, private and CGNAT ranges, netmasks and a few well-known public DNS resolvers. For anything else, use a placeholder. If a match is genuinely not an address (a version string, say), add it to `.ip-allowlist` with a comment, or put `ip-scan: ignore` on that line.
@@ -106,4 +106,4 @@ default | Everything else (fixes, repo and CI changes)
 - [ ] Commands and flags verified against official docs; unverified items marked
 - [ ] Relative links resolve and related sheets link back; no `[[wikilinks]]`
 - [ ] `README.md` index regenerated for new sheets
-- [ ] `python3 scripts/check-links.py`, `python3 scripts/gen-index.py --check` and `npx markdownlint-cli2 "**/*.md"` pass
+- [ ] the docs-lint links check, `python3 scripts/gen-index.py --check` and `npx markdownlint-cli2 "**/*.md"` pass

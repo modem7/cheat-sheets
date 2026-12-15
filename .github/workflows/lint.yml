@@ -22,7 +22,11 @@ jobs:
         with:
           persist-credentials: false
       - name: 'Check relative links, anchors and empty files'
-        run: python3 scripts/check-links.py
+        env:
+          DOCS_LINT_IMAGE: ghcr.io/modem7/tooling-docs-lint:0.1.1
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/work:ro" \
+            "$DOCS_LINT_IMAGE" --check links,empty,wikilinks
       - name: 'Check README index is up to date'
         run: python3 scripts/gen-index.py --check
 

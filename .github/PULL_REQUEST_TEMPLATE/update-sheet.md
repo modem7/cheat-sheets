@@ -15,4 +15,4 @@
 - [ ] Version noted where behaviour differs between major versions
 - [ ] No secrets, real IP addresses or personal domains
 - [ ] If a sheet was renamed, retitled or removed: links to it are fixed and the `README.md` index regenerated with `python3 scripts/gen-index.py`
-- [ ] `python3 scripts/check-links.py`, `python3 scripts/gen-index.py --check` and `npx markdownlint-cli2 "**/*.md"` pass
+- [ ] the docs-lint links check, `python3 scripts/gen-index.py --check` and `npx markdownlint-cli2 "**/*.md"` pass
