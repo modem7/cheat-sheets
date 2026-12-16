@@ -12,7 +12,7 @@ A personal homelab and DevOps knowledge base: Markdown cheat sheets with quick-s
 - `scripts/gen-index.py`: generates the `README.md` index (`--check` in CI).
 - `.github/PULL_REQUEST_TEMPLATE.md` and `.github/PULL_REQUEST_TEMPLATE/`: default PR template plus `new-sheet.md` and `update-sheet.md` (select with `?template=`). Fill in the matching one in PR descriptions.
 - `.github/ISSUE_TEMPLATE/`: issue forms (`request-sheet.yml`, `report-error.yml`) and `config.yml` (blank issues disabled). Keep the folder dropdown in `request-sheet.yml` in step with the folders listed in CONTRIBUTING.
-- `.github/workflows/external-links.yml` and `.lychee.toml`: weekly external link check (lychee), opens one "Broken external links" issue. Not run on PRs.
+- `.github/workflows/external-links.yml` and `.link-rot-ignore`: weekly external link check (`ghcr.io/modem7/tooling-link-rot`), opens one "Broken external links" issue for errors only. Not run on PRs.
 - `.ip-allowlist`: allowlist for the docs-lint IP check, which flags real-looking public IPv4 addresses. `.github/workflows/secret-scan.yml` runs it plus gitleaks in CI.
 - `scripts/check-freshness.py`, `.freshness-ignore-revs` and `.github/workflows/freshness.yml`: monthly report of sheets untouched for over 12 months (one "Stale sheets to re-verify" issue). List mechanical bulk-edit commits in `.freshness-ignore-revs`. The same script also supplies the dates shown on the website.
 - `site/` and `.github/workflows/pages.yml`: the Hugo site (see `site/SITE.md`). `site/scripts/prepare-content.py` imports `scripts/check-freshness.py` (`last_touched`, `load_ignored`, `is_stale`) for each sheet's "Updated" date and stale chip, so keep those names and signatures stable.

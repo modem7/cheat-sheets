@@ -2,7 +2,7 @@
 `ethtool` queries and changes the settings of Ethernet network interfaces: link speed and duplex, offloads, ring buffers, driver details and Wake-on-LAN. Use it when a link negotiates slower than expected or a NIC drops packets.
 
 Documentation: [ethtool(8)](https://man7.org/linux/man-pages/man8/ethtool.8.html)
-Project: [ethtool](https://mirrors.edge.kernel.org/pub/software/network/ethtool/)
+Project: [ethtool](https://www.kernel.org/pub/software/network/ethtool/)
 
 > **Verification:** options were checked against the ethtool man page in Ubuntu 24.04. Support for each option depends on the NIC and driver, and virtual NICs often reject changes. Changes are lost at reboot unless persisted (see below).
 
