@@ -1,5 +1,2 @@
-# Hosts that answer automated clients with a redirect loop or a block, although the
-# sites are fine in a browser (found by the first link-rot run, Dec 2026).
-www.ssllabs.com
-nmap.org
-www.eicar.org
+# URL patterns that link-rot skips, one per line. Add a host only when it blocks
+# automated clients although the link works in a browser, and say why.
