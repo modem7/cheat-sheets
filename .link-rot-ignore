@@ -1,2 +1,6 @@
 # URL patterns that link-rot skips, one per line. Add a host only when it blocks
 # automated clients although the link works in a browser, and say why.
+
+# Times out from GitHub runners every time, yet the pages load (HTTP 200) from a
+# browser and other networks (issue 102).
+www.smartmontools.org
