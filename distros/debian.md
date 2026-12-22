@@ -58,3 +58,6 @@ SYMPTOM | FIX
 Missing `ps`, `ping` | Install `procps`, `iputils-ping`
 `stable` tag jumped to a new release | Pin the number or codename
 Sources are in `/etc/apt/sources.list.d/debian.sources` | 12 uses the deb822 format, not `sources.list`
+
+## See Also
+- [apt and Debian Packaging](../linux/apt-and-debian-packaging.md)

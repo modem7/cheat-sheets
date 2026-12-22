@@ -21,7 +21,7 @@ services:
       - ./traefik.yml:/etc/traefik/traefik.yml:ro
       - ./acme:/acme
 ```
-Mounting `docker.sock` (even read-only) is powerful. Consider a socket proxy for production.
+Mounting `docker.sock` (even read-only) is powerful. Consider a socket proxy for production ([Docker Socket Proxy](../docker/docker-socket-proxy.md)).
 
 ---
 ## Dashboard and API

@@ -178,3 +178,6 @@ steps:
 - `gitleaks` only finds secrets in what you commit; rotate any secret that has ever been pushed.
 - A hook failing in CI but not locally usually means different hook versions or a missing `pre-commit install`.
 - See also [Bash Recipes](bash-recipes.md) for the scripts that local hooks often call.
+
+## See Also
+- [pytest and Ruff](pytest-and-ruff.md)

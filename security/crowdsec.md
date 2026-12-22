@@ -96,7 +96,7 @@ networks:
   proxy:
     external: true
 ```
-Generate the key with `openssl rand -hex 32` and keep it in `.env` (see [SOPS and age](sops-age.md)). Mounting the Docker socket exposes the host, so use a socket proxy if you can. Wire the bouncer into [Traefik](../apps/traefik.md) through a forwardAuth middleware or the Traefik bouncer plugin, or into [Nginx](../apps/nginx.md) with the nginx bouncer; details are in the bouncer's docs. Run `docker exec crowdsec cscli ...` for commands.
+Generate the key with `openssl rand -hex 32` and keep it in `.env` (see [SOPS and age](sops-age.md)). Mounting the Docker socket exposes the host, so use a socket proxy if you can ([Docker Socket Proxy](../docker/docker-socket-proxy.md)). Wire the bouncer into [Traefik](../apps/traefik.md) through a forwardAuth middleware or the Traefik bouncer plugin, or into [Nginx](../apps/nginx.md) with the nginx bouncer; details are in the bouncer's docs. Run `docker exec crowdsec cscli ...` for commands.
 
 ## Allowlist Your Own IPs
 ```bash

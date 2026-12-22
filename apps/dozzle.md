@@ -58,5 +58,6 @@ On the main instance set `DOZZLE_REMOTE_AGENT=agent-host:7007`. Anyone who can r
 ## See Also
 - [Loki and Grafana Alloy](loki-alloy.md)
 - [Docker](../docker/docker.md)
+- [Docker Socket Proxy](../docker/docker-socket-proxy.md)
 - [Docker Troubleshooting](../docker/docker-troubleshooting.md)
 - [Portainer](portainer.md)

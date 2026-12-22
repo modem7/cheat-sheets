@@ -360,3 +360,7 @@ Cache never hits | Key includes something that changes each run; check `restore-
 Actions pushed by `GITHUB_TOKEN` do not trigger workflows | By design; use a GitHub App token or PAT if a follow-up workflow must run
 Scheduled run delayed or skipped | High load at the top of the hour (use an off-peak minute), or the repo was inactive
 Reusable workflow cannot see caller's secrets | Declare them under `workflow_call.secrets` or use `secrets: inherit`
+
+## See Also
+- [Hugo](../tools/hugo.md)
+- [pytest and Ruff](../scripting/pytest-and-ruff.md)

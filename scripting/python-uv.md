@@ -252,3 +252,4 @@ COMMAND | DESCRIPTION
 
 ## See Also
 - [pip and pipx](pip-and-pipx.md)
+- [pytest and Ruff](pytest-and-ruff.md)
