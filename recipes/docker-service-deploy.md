@@ -69,7 +69,7 @@ networks:
 ```bash
 cd /opt/stacks/traefik && docker compose up -d
 ```
-Pin `traefik:v3` to a full version tag for repeatable deploys. The Docker socket gives Traefik full control of Docker; consider a socket proxy for exposed hosts.
+Pin `traefik:v3` to a full version tag for repeatable deploys. The Docker socket gives Traefik full control of Docker; consider a socket proxy for exposed hosts ([Docker Socket Proxy](../docker/docker-socket-proxy.md)).
 
 ### 4. Keep secrets out of the Compose file
 Create `/opt/stacks/app/.env` (mode `600`, listed in `.gitignore`) for plain settings, and use file-based secrets for passwords:

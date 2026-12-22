@@ -61,3 +61,6 @@ Build hangs on a `tzdata` or keyboard prompt | Set `DEBIAN_FRONTEND=noninteracti
 Image grows after installs | Remove `/var/lib/apt/lists/*` in the same layer
 No `sudo`, `ps`, `ping` and similar | Minimal image; install the package that provides it
 Sources are in `/etc/apt/sources.list.d/ubuntu.sources` | 24.04 uses the deb822 format, not `sources.list`
+
+## See Also
+- [apt and Debian Packaging](../linux/apt-and-debian-packaging.md)

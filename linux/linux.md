@@ -168,3 +168,6 @@ COMMAND | DESCRIPTION
 - Preview destructive globs first: `ls <PATTERN>` before `rm <PATTERN>`.
 - Use `set -euo pipefail` at the top of bash scripts.
 - Edit config in `/etc` with a backup: `sudo cp -a <FILE> <FILE>.bak`.
+
+## See Also
+- [apt and Debian Packaging](apt-and-debian-packaging.md)

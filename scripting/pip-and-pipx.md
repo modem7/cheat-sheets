@@ -163,4 +163,5 @@ Two tools need different versions of a library | Install each with `pipx`, not i
 ## See Also
 - [Python and uv](python-uv.md)
 - [pre-commit](pre-commit.md)
+- [pytest and Ruff](pytest-and-ruff.md)
 - [Ansible Cheat-Sheet](../tools/ansible.md)

@@ -143,3 +143,6 @@ Pick Portainer for Kubernetes or Swarm, or if you want the most established tool
 - Image tags: the manual uses `fnsys/dockhand:latest`; Docker Hub tag lists, ARM support and a `ghcr.io/finsys/dockhand` mirror were not checked (a ghcr reference appears in the manual's compose example only).
 - The Portainer column relies on general knowledge of Portainer, not a fresh feature-by-feature check.
 - Pricing of the commercial and Enterprise tiers was not checked.
+
+## See Also
+- [Docker Socket Proxy](../docker/docker-socket-proxy.md)

@@ -80,3 +80,6 @@ Removes packages no longer referenced by any repo or snapshot. Run it after drop
 
 ## Not Verified
 Written from knowledge of aptly and not run here. Check `aptly help <command>` for your version, especially mirror filter syntax and publish options.
+
+## See Also
+- [apt and Debian Packaging](../linux/apt-and-debian-packaging.md)

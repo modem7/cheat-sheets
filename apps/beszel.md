@@ -84,3 +84,4 @@ Alerts are configured in the UI (alert settings are not covered here).
 - [Prometheus](prometheus.md)
 - [Grafana](grafana.md)
 - [Komodo](komodo.md)
+- [Docker Socket Proxy](../docker/docker-socket-proxy.md)

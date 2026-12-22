@@ -167,3 +167,6 @@ More diagram syntax is in [Mermaid](../tools/mermaid.md). Inline math is `$a^2 +
 ## Reference
 
 Link: [markdown guide](https://www.markdownguide.org/cheat-sheet)
+
+## See Also
+- [Hugo](../tools/hugo.md)
